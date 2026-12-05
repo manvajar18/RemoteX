@@ -1,7 +1,9 @@
 from fastapi import FastAPI, Depends
+
+import db
 from config import DEVICE_NAME
+from routers import system, pairing
 from security.auth import verify_token
-from routers import system
 
 app = FastAPI(
     title="RemoteX API",
@@ -9,7 +11,10 @@ app = FastAPI(
     version="1.0.0",
 )
 
+db.init_db()
+
 app.include_router(system.router)
+app.include_router(pairing.router)
 
 
 @app.get("/")

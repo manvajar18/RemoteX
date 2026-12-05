@@ -9,3 +9,7 @@ if not ACCESS_TOKEN:
     raise RuntimeError("RemoteX access token is missing! Check your .env file.")
 
 DEVICE_NAME = os.getenv("REMOTEX_DEVICE_NAME", "ASUS TUF A15")
+
+DB_PATH = os.getenv("REMOTEX_DB_PATH", "remotex.db")
+PAIRING_CODE_TTL = 300        # seconds a code stays valid
+MAX_PAIR_ATTEMPTS = 5         # wrong tries before the code is cancelled
