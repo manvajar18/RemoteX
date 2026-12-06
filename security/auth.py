@@ -26,27 +26,29 @@ def _is_master(token: str) -> bool:
     return secrets.compare_digest(token.encode(), ACCESS_TOKEN.encode())
 
 
+def authenticate_token(token: str, touch: bool = True) -> bool:
+    """True for the master token or an active, non-revoked device token."""
+    if _is_master(token):
+        return True
+    device = db.find_active_device(hash_token(token))
+    if device is None:
+        return False
+    if touch:
+        db.touch_device(device["id"])
+    return True
+
+
 def verify_token(
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
 ) -> None:
     """Allows the master token OR a paired, non-revoked device token."""
-    if credentials is None:
+    if credentials is None or not authenticate_token(credentials.credentials):
         raise _unauthorized()
-
-    token = credentials.credentials
-    if _is_master(token):
-        return
-
-    device = db.find_active_device(hash_token(token))
-    if device is None:
-        raise _unauthorized()
-
-    db.touch_device(device["id"])
 
 
 def verify_admin(
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
 ) -> None:
-    """Allows ONLY the master token (for pairing and device management)."""
+    """Allows ONLY the master token (pairing and device management)."""
     if credentials is None or not _is_master(credentials.credentials):
         raise _unauthorized()
