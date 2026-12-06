@@ -12,6 +12,16 @@ ALLOWED_KEYS = {
     "up", "down", "left", "right", "home", "end", "pageup", "pagedown",
 }
 
+# Only these combinations can be sent. Everything else is refused.
+ALLOWED_COMBOS = {
+    "ctrl+c": ("ctrl", "c"),
+    "ctrl+v": ("ctrl", "v"),
+    "ctrl+a": ("ctrl", "a"),
+    "ctrl+z": ("ctrl", "z"),
+    "alt+tab": ("alt", "tab"),
+    "win": ("win",),
+}
+
 
 class _FastGui:
     """Mouse through direct Windows calls (fast), keyboard through pyautogui."""
@@ -51,6 +61,9 @@ class _FastGui:
 
     def press(self, key, **kw):
         self._pg.press(key, _pause=False)
+
+    def hotkey(self, *keys, **kw):
+        self._pg.hotkey(*keys, interval=0.0, _pause=False)
 
 
 @lru_cache(maxsize=1)
@@ -92,3 +105,10 @@ def press_key(key):
     if key not in ALLOWED_KEYS:
         raise ValueError("key not allowed")
     _gui().press(key, _pause=False)
+
+
+def press_combo(name):
+    keys = ALLOWED_COMBOS.get(name)
+    if keys is None:
+        raise ValueError("combo not allowed")
+    _gui().hotkey(*keys)

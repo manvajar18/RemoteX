@@ -61,7 +61,12 @@ def _handle(msg):
             actions.type_text(msg["text"])
         elif kind == "key":
             actions.press_key(msg["key"])
+        elif kind == "key":
+            actions.press_key(msg["key"])
+        elif kind == "combo":
+            actions.press_combo(msg["name"])
         else:
+        
             return {"type": "error", "detail": "unknown type"}
     except (KeyError, TypeError, ValueError):
         return {"type": "error", "detail": "bad arguments"}

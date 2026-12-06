@@ -1,8 +1,7 @@
 from fastapi import FastAPI, Depends
-
+from routers import system, pairing, control, screen
 import db
 from config import DEVICE_NAME
-from routers import system, pairing, control
 from security.auth import verify_token
 
 app = FastAPI(
@@ -16,6 +15,7 @@ db.init_db()
 app.include_router(system.router)
 app.include_router(pairing.router)
 app.include_router(control.router)
+app.include_router(screen.router)
 
 
 @app.get("/")
