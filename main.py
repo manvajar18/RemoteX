@@ -3,6 +3,7 @@ from routers import system, pairing, control, screen
 import db
 from config import DEVICE_NAME
 from security.auth import verify_token
+from routers import system, pairing, control, pc
 
 app = FastAPI(
     title="RemoteX API",
@@ -16,6 +17,7 @@ app.include_router(system.router)
 app.include_router(pairing.router)
 app.include_router(control.router)
 app.include_router(screen.router)
+app.include_router(pc.router)
 
 
 @app.get("/")
