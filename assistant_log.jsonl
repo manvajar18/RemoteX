@@ -23,3 +23,6 @@
 {"text": "open clown", "action": "unknown", "status": "unknown", "time": "2026-12-08 15:14:42"}
 {"text": "open close", "action": "close_app", "args": {"app": "close"}, "status": "not_found", "time": "2026-12-08 15:14:47"}
 {"text": "open claude", "action": "open_app", "args": {"app": "claude"}, "status": "done", "reply": "Opening Claude.", "time": "2026-12-08 15:14:55"}
+{"text": "close up", "action": "close_app", "args": {"app": "close"}, "status": "done", "reply": "Closing Code.", "time": "2026-12-08 15:23:32"}
+{"text": "close close", "action": "close_app", "args": {"app": "close"}, "status": "not_found", "time": "2026-12-08 15:23:48"}
+{"text": "close cloud", "action": "close_app", "args": {"app": "cloud"}, "status": "done", "reply": "Closing Claude.", "time": "2026-12-08 15:23:52"}
