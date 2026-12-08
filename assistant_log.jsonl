@@ -1,0 +1,17 @@
+{"text": "Windows home screen open", "action": "show_desktop", "args": {}, "status": "done", "reply": "Showing the desktop.", "time": "2026-12-08 11:21:32"}
+{"text": "open mini mini major", "action": "unknown", "status": "unknown", "time": "2026-12-08 11:21:42"}
+{"text": "open minimise", "action": "show_desktop", "args": {}, "status": "done", "reply": "Showing the desktop.", "time": "2026-12-08 11:21:47"}
+{"text": "open maximage us code", "action": "open_file", "args": {"query": "maximage us code"}, "status": "not_found", "time": "2026-12-08 11:21:58"}
+{"text": "Maximus BS code", "action": "unknown", "status": "unknown", "time": "2026-12-08 11:22:04"}
+{"text": "maximise vs code", "action": "unknown", "status": "unknown", "time": "2026-12-08 11:22:09"}
+{"text": "1 Vs Gold", "action": "unknown", "status": "unknown", "time": "2026-12-08 11:22:15"}
+{"text": "open vs code", "action": "open_app", "args": {"app": "vs code"}, "status": "done", "reply": "Opening Visual Studio Code.", "time": "2026-12-08 11:22:20"}
+{"text": "next image vs code", "action": "open_app", "args": {"app": "vs code"}, "status": "done", "reply": "Opening Visual Studio Code.", "time": "2026-12-08 11:22:41"}
+{"text": "minimise already opened vs code", "action": "close_app", "args": {"app": "vs code"}, "status": "not_found", "time": "2026-12-08 11:23:05"}
+{"text": "minimise current app", "action": "show_desktop", "args": {}, "status": "done", "reply": "Showing the desktop.", "time": "2026-12-08 11:23:20"}
+{"text": "maximise previous app", "action": "unknown", "status": "unknown", "time": "2026-12-08 11:23:33"}
+{"text": "low brightness", "action": "unknown", "status": "unknown", "time": "2026-12-08 11:23:48"}
+{"text": "volume down", "action": "unknown", "status": "unknown", "time": "2026-12-08 11:23:55"}
+{"text": "hy", "action": "unknown", "status": "unknown", "time": "2026-12-08 11:24:35"}
+{"text": "open chrome and search nvidia", "action": "unknown", "status": "unknown", "time": "2026-12-08 11:24:55"}
+{"text": "open chrome", "action": "open_app", "args": {"app": "chrome"}, "status": "done", "reply": "Opening Google Chrome.", "time": "2026-12-08 11:25:00"}

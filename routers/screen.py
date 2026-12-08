@@ -15,8 +15,10 @@ router = APIRouter(tags=["Screen"])
 
 AUTH_TIMEOUT = 5
 RECHECK_SECONDS = 2
-DEFAULTS = {"width": 1280, "quality": 70, "fps": 30}
-LIMITS = {"width": (320, 1920), "quality": (20, 90), "fps": (1, 60)}
+DEFAULTS = {"width": 1280, "quality": 70, "fps": 12}
+LIMITS = {"width": (320, 1920), "quality": (20, 90), "fps": (1, 30)}
+MAX_IN_FLIGHT = 3        # pictures sent but not yet confirmed by the phone
+ACK_TIMEOUT = 3.0        # seconds without any confirmation before we start again
 
 _local = threading.local()   # mss must be created in the thread that uses it
 
@@ -100,8 +102,11 @@ async def ws_screen(ws: WebSocket):
     await ws.send_json({"type": "auth_ok"})
 
     settings = dict(DEFAULTS)
+    # Flow control: count pictures sent and pictures the phone has confirmed.
+    # It starts working after the first {"type":"ack"}, so older apps still work.
+    flow = {"sent": 0, "acked": 0, "ack_mode": False, "last_ack": time.monotonic()}
 
-    # 2. A helper task listens for {"type":"config","width":..,"quality":..,"fps":..}
+    # 2. A helper task listens for "ack" and "config" messages from the phone
     async def reader():
         try:
             while True:
@@ -109,7 +114,14 @@ async def ws_screen(ws: WebSocket):
                     msg = await ws.receive_json()
                 except ValueError:
                     continue
-                if isinstance(msg, dict) and msg.get("type") == "config":
+                if not isinstance(msg, dict):
+                    continue
+                kind = msg.get("type")
+                if kind == "ack":
+                    flow["acked"] += 1
+                    flow["ack_mode"] = True
+                    flow["last_ack"] = time.monotonic()
+                elif kind == "config":
                     for key in settings:
                         if key in msg:
                             try:
@@ -139,6 +151,13 @@ async def ws_screen(ws: WebSocket):
                 await asyncio.sleep(1)
                 continue
 
+            if flow["ack_mode"]:                             # wait while too many pictures are on the way
+                while flow["sent"] - flow["acked"] >= MAX_IN_FLIGHT and not reader_task.done():
+                    if time.monotonic() - flow["last_ack"] > ACK_TIMEOUT:
+                        flow["acked"] = flow["sent"]         # confirmations were lost: start again
+                        break
+                    await asyncio.sleep(0.01)
+
             data, screen_size, frame_size = await asyncio.to_thread(
                 grab_frame, settings["width"], settings["quality"])
 
@@ -151,6 +170,7 @@ async def ws_screen(ws: WebSocket):
                 })
 
             await ws.send_bytes(data)
+            flow["sent"] += 1
             await asyncio.sleep(max(0.0, 1.0 / settings["fps"] - (time.monotonic() - started)))
     except (WebSocketDisconnect, RuntimeError):
         pass

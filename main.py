@@ -1,10 +1,9 @@
 from fastapi import FastAPI, Depends
-from routers import system, pairing, control, screen
+
 import db
 from config import DEVICE_NAME
-from security.auth import verify_token
-from routers import system, pairing, control, screen, pc
 from routers import system, pairing, control, screen, pc, assistant
+from security.auth import verify_token
 
 app = FastAPI(
     title="RemoteX API",
