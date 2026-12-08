@@ -20,8 +20,8 @@ ALLOWED_COMBOS = {
     "ctrl+z": ("ctrl", "z"),
     "alt+tab": ("alt", "tab"),
     "win": ("win",),
+    "win+m": ("win", "m"),        # minimise all windows = show the desktop
 }
-
 
 class _FastGui:
     """Mouse through direct Windows calls (fast), keyboard through pyautogui."""
@@ -112,3 +112,12 @@ def press_combo(name):
     if keys is None:
         raise ValueError("combo not allowed")
     _gui().hotkey(*keys)
+
+MEDIA_KEYS = {"volumeup", "volumedown", "volumemute", "playpause", "nexttrack", "prevtrack"}
+
+
+def press_media(key, times=1):
+    if key not in MEDIA_KEYS:
+        raise ValueError("media key not allowed")
+    for _ in range(_clamp(times, 1, 10)):
+        _gui().press(key, _pause=False)

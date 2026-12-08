@@ -18,3 +18,7 @@ ALERT_CPU = 90        # percent
 ALERT_RAM = 90        # percent
 ALERT_DISK = 90       # percent full
 ALERT_BATTERY = 20    # percent, only when not charging
+
+OLLAMA_URL = os.getenv("REMOTEX_OLLAMA_URL", "http://127.0.0.1:11434")
+AI_MODEL = os.getenv("REMOTEX_AI_MODEL", "qwen2.5:3b")
+AI_ENABLED = os.getenv("REMOTEX_AI_ENABLED", "1") == "1"    # the installer sets 0 when the user skips the AI
