@@ -15,3 +15,11 @@
 {"text": "hy", "action": "unknown", "status": "unknown", "time": "2026-12-08 11:24:35"}
 {"text": "open chrome and search nvidia", "action": "unknown", "status": "unknown", "time": "2026-12-08 11:24:55"}
 {"text": "open chrome", "action": "open_app", "args": {"app": "chrome"}, "status": "done", "reply": "Opening Google Chrome.", "time": "2026-12-08 11:25:00"}
+{"text": "open Chrome", "action": "open_app", "args": {"app": "Chrome"}, "status": "done", "reply": "Opening Google Chrome.", "time": "2026-12-08 15:10:20"}
+{"text": "close Chrome", "action": "close_app", "args": {"app": "Chrome"}, "status": "done", "reply": "Closing Chrome.", "time": "2026-12-08 15:10:28"}
+{"text": "open vs Core", "action": "open_app", "args": {"app": "vs Core"}, "status": "done", "reply": "Opening Vysor.", "time": "2026-12-08 15:11:07"}
+{"text": "open vs code", "action": "open_app", "args": {"app": "vs code"}, "status": "done", "reply": "Opening Visual Studio Code.", "time": "2026-12-08 15:11:23"}
+{"text": "open close", "action": "close_app", "args": {"app": "close"}, "status": "done", "reply": "Closing Code.", "time": "2026-12-08 15:14:30"}
+{"text": "open clown", "action": "unknown", "status": "unknown", "time": "2026-12-08 15:14:42"}
+{"text": "open close", "action": "close_app", "args": {"app": "close"}, "status": "not_found", "time": "2026-12-08 15:14:47"}
+{"text": "open claude", "action": "open_app", "args": {"app": "claude"}, "status": "done", "reply": "Opening Claude.", "time": "2026-12-08 15:14:55"}
